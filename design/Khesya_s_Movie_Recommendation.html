@@ -1,0 +1,673 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khesya&#39;s Movie Recommendation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62ba70df82c75007===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00E054',
+        'on-primary': '#00390F',
+        'primary-container': '#00531A',
+        'on-primary-container': '#C7FFC3',
+        'secondary': '#FF8000',
+        'on-secondary': '#311300',
+        'secondary-container': '#502400',
+        'on-secondary-container': '#FFDCC7',
+        'tertiary': '#40BCF4',
+        'on-tertiary': '#001E2C',
+        'tertiary-container': '#003549',
+        'on-tertiary-container': '#C3E8FF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#14181C',
+        'on-background': '#E0E3E8',
+        'surface': '#14181C',
+        'surface-dim': '#0E1114',
+        'surface-bright': '#36404E',
+        'surface-container-lowest': '#0B0F12',
+        'surface-container-low': '#1B2228',
+        'surface-container': '#242C34',
+        'surface-container-high': '#2C3440',
+        'surface-container-highest': '#36404E',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#99AABB',
+        'outline': '#677788',
+        'outline-variant': '#384452',
+        'inverse-surface': '#E0E3E8',
+        'inverse-on-surface': '#181C20',
+        'inverse-primary': '#006E25',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"STIX Two Text"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=STIX+Two+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Letterboxd-inspired Top Navigation Bar -->
+  <header class="bg-surface-container-low border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-[1120px] mx-auto px-gutter-md sm:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#top" class="flex items-center gap-gutter-sm group">
+        <!-- Iconic 3-dot cinephile motif -->
+        <span class="inline-flex items-center gap-1" aria-hidden="true">
+          <span class="w-3 h-3 rounded-full bg-secondary"></span>
+          <span class="w-3 h-3 rounded-full bg-primary"></span>
+          <span class="w-3 h-3 rounded-full bg-tertiary"></span>
+        </span>
+        <span class="font-headline text-title-lg sm:text-headline-md text-on-surface tracking-tight">
+          Khesya&#39;s Movie Recommendation
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="flex items-center gap-gutter-md sm:gap-gutter-lg">
+        <a href="#kurasi" class="font-label text-label-md uppercase tracking-wider text-on-surface border-b-2 border-primary py-1">
+          Kurasi AI
+        </a>
+        <button id="watchlist-nav-btn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span>Watchlist</span>
+          <span id="watchlist-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-surface-container-highest text-on-surface font-mono text-label-sm tabular-nums">1</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 max-w-[1120px] w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-xl">
+
+    <!-- Compact Editorial Hero -->
+    <section class="mb-gutter-xl pb-gutter-lg border-b border-outline-variant flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+      <div class="max-w-2xl">
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance mb-gutter-sm">
+          Temukan film yang paling pas dengan suasana hati dan karaktermu hari ini.
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+          Kurasi personal bebas spoiler dalam hitungan detik—cukup pilih mood, teman menonton, dan pantangan yang ingin dihindari.
+        </p>
+      </div>
+      <div class="flex items-center gap-gutter-sm shrink-0 text-on-surface-variant">
+        <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">verified</span>
+        <span class="font-label text-label-md">Bebas Spoiler • Patuh Batasan 100%</span>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Editorial Grid -->
+    <div id="kurasi" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- LEFT COLUMN: Panel Input Karakteristik -->
+      <aside class="lg:col-span-5 bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface">Profil Tontonanmu</h2>
+          <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">&lt; 30 dtk</span>
+        </div>
+
+        <!-- 1. Suasana Hati (Mood) -->
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-md uppercase tracking-wider text-on-surface-variant mb-gutter-xs">1. Suasana Hati (Mood)</legend>
+          <div class="flex flex-wrap gap-gutter-xs" data-chip-group="mood" data-multi="false">
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Santai &amp; Ringan</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Tegang &amp; Penuh Misteri</span>
+            </button>
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="chip-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary border border-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Emosional / Baper</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Butuh Motivasi</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Mikir Keras</span>
+            </button>
+          </div>
+
+          <!-- Free-text mood -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs mt-gutter-xs">
+            <span class="sr-only">Ceritakan Suasana Hatimu</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-title-lg pointer-events-none">edit_note</span>
+              <input id="mood-free-text" type="text" placeholder="Atau ceritakan mood-mu, misal: lagi hujan, butuh yang hangat..." class="w-full rounded-sm bg-surface-container-highest border border-outline-variant pl-10 pr-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change">
+            </div>
+          </label>
+        </fieldset>
+
+        <!-- 2. Preferensi Genre -->
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-md uppercase tracking-wider text-on-surface-variant mb-gutter-xs">2. Preferensi Genre (Bisa Pilih &gt;1)</legend>
+          <div class="flex flex-wrap gap-gutter-xs" data-chip-group="genre" data-multi="true">
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary border border-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Drama</span>
+            </button>
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary border border-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Sci-Fi</span>
+            </button>
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary border border-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Romance</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Thriller</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Comedy</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Slice of Life</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Animation</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Documentary</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Horror</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Action</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- 3. Ritme & Gaya Cerita -->
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-md uppercase tracking-wider text-on-surface-variant mb-gutter-xs">3. Ritme &amp; Gaya Cerita</legend>
+          <div class="flex flex-wrap gap-gutter-xs" data-chip-group="pacing" data-multi="true">
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Alur Cepat</span>
+            </button>
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary border border-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Slow Burn</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Plot Twist</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Happy Ending</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Open Ending</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- 4. Konteks Menonton -->
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-md uppercase tracking-wider text-on-surface-variant mb-gutter-xs">4. Konteks Menonton</legend>
+          <div class="grid grid-cols-2 gap-gutter-xs" data-chip-group="context" data-multi="false">
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="chip-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary border border-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+              <span data-design-text-token="label-md">Sendirian</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
+              <span data-design-text-token="label-md">Bareng Pasangan</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">family_restroom</span>
+              <span data-design-text-token="label-md">Bareng Keluarga</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">groups</span>
+              <span data-design-text-token="label-md">Nobar Teman</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- 5. Era & Durasi -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Era Rilis</span>
+            <select id="era-select" class="rounded-sm bg-surface-container-highest border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">Semua Era</option>
+              <option value="recent">Terbaru (2020–sekarang)</option>
+              <option value="2000s">2000–2019</option>
+              <option value="classic">Klasik (&lt;2000)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Maksimal Durasi</span>
+            <select id="duration-select" class="rounded-sm bg-surface-container-highest border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="any">Bebas</option>
+              <option value="90">&lt; 90 menit</option>
+              <option value="120" selected>&lt; 120 menit</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- 6. Batasan / Pantangan -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">6. Batasan / Pantangan (Opsional)</span>
+            <input id="constraints-input" type="text" value="Tanpa jump scare" placeholder="Contoh: jangan ada jump scare, hindari tema perselingkuhan..." class="w-full rounded-sm bg-surface-container-highest border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change">
+          </label>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button id="recommend-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Rekomendasikan Film</span>
+          </button>
+          <button id="surprise-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-sm bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-highest hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">shuffle</span>
+            <span data-design-text-token="label-lg">Kejutan / Acak</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: Area Hasil Rekomendasi -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-lg" aria-live="polite">
+
+        <!-- Section Header -->
+        <div class="flex items-baseline justify-between border-b border-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface">Kurasi Film Untukmu</h2>
+          <span id="results-count" class="font-mono text-mono-md text-on-surface-variant tabular-nums">4 Film Terpilih</span>
+        </div>
+
+        <!-- Curator Note Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded p-gutter-md">
+          <header class="flex items-center gap-gutter-sm mb-gutter-xs">
+            <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">auto_awesome</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Catatan Kurator AI</h3>
+          </header>
+          <p id="curator-note-text" data-design-text-token="body-md" class="font-body text-body-md text-on-background text-pretty">
+            Untuk malam yang tenang sendirian dengan suasana hati emosional dan ritme slow burn di bawah 120 menit—ini 4 film penuh kedalaman rasa tanpa kejutan mengejutkan atau jump scare.
+          </p>
+        </article>
+
+        <!-- Movie Recommendations List -->
+        <div id="recommendations-list" class="flex flex-col gap-gutter-md">
+
+          <!-- Film 1: Past Lives -->
+          <article data-movie-id="past-lives" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col sm:flex-row gap-gutter-md hover:border-outline transition-colors duration-state-change ease-state-change">
+            <div class="w-32 sm:w-28 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2tzpoNO3h3r01jMneNwv91Uh_ehymgmxFGojKF_WVgurdplDbnhke6AdWL0C1GtvVU4enS2MUuccU_zyCCR9SYnriNPOlHeCCSNrXSFGt7SU0z0X5T6C860SE7lW8ZcSVPm1zKnpsC9XWImQ0ajKl2xDWen9njUENx240hJiaZBvaGK7y9y8n496iClDqMt2g81UOfF0_ZjNL81fCGf98ZWauP4SBpegDuy7XxZ3f9Sy5qBQaon1lXeQL" alt="Poster film Past Lives" class="w-full aspect-[2/3] object-cover rounded-sm border border-outline-variant" data-stitch-original-src="ed4bdee9a6059385===../../images/poster_past_lives.jpg">
+            </div>
+            <div class="flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <header class="flex flex-wrap items-baseline justify-between gap-gutter-sm mb-gutter-xs">
+                  <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Past Lives</h3>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">2023</span>
+                  </div>
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-md tabular-nums">98% Cocok</span>
+                </header>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant mb-gutter-sm tabular-nums">
+                  Drama • Romance • 106 mnt
+                </p>
+                <div class="mb-gutter-sm">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary mb-gutter-xs">Kenapa Ini Cocok Untukmu:</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-background text-pretty">
+                    Ritme ceritanya tenang dan memberi ruang bagi emosi yang tidak terucap. Pas sekali ditonton sendirian saat ingin merasakan refleksi hangat tentang pilihan hidup tanpa melodrama berlebihan.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Puitis</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Intim</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Menyentuh</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">PG-13 • Aman</span>
+                </div>
+              </div>
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant/60">
+                <button type="button" class="watchlist-toggle inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-primary-container border border-primary/40 font-label text-label-md transition-colors duration-state-change" data-saved="true">
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+                  <span data-design-text-token="label-md">Tersimpan di Watchlist</span>
+                </button>
+                <button type="button" class="replace-movie-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">refresh</span>
+                  <span data-design-text-token="label-md">Ganti Film Ini</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Film 2: Arrival -->
+          <article data-movie-id="arrival" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col sm:flex-row gap-gutter-md hover:border-outline transition-colors duration-state-change ease-state-change">
+            <div class="w-32 sm:w-28 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlZZYONVYsdy4oCnLPqn11lT_ecBR2yzoVO6PZUvVpuXK4Cb6-yfW6VbGJuwBnNIKD2vYkYH9x4v76X7_Axwdd6kQpBIUi7J_KrPT_UJCztCPbYCv8DqFUOWs01aw3GaYIV6CG0uiN6tx_RWoF5O0MNB5g8yOvXi2l6Duyktwsboxdr7kxFLGXlWd7Clut6ehtF0yH48LDrceRfDhQMrprZmSkJ-QWkUzlEfTosogSjoLS0oH5_SY" alt="Poster film Arrival" class="w-full aspect-[2/3] object-cover rounded-sm border border-outline-variant" data-stitch-original-src="569f1eafaebfdacb===../../images/poster_arrival.jpg">
+            </div>
+            <div class="flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <header class="flex flex-wrap items-baseline justify-between gap-gutter-sm mb-gutter-xs">
+                  <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Arrival</h3>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">2016</span>
+                  </div>
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-md tabular-nums">95% Cocok</span>
+                </header>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant mb-gutter-sm tabular-nums">
+                  Sci-Fi • Drama • 116 mnt
+                </p>
+                <div class="mb-gutter-sm">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary mb-gutter-xs">Kenapa Ini Cocok Untukmu:</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-background text-pretty">
+                    Fiksi ilmiah yang sangat manusiawi dengan atmosfer tenang dan visual megah. Mengajak berpikir tentang bahasa dan waktu tanpa adegan aksi bising atau jump scare.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Kontemplatif</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Visual Memukau</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Slow Burn</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">PG-13 • Aman</span>
+                </div>
+              </div>
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant/60">
+                <button type="button" class="watchlist-toggle inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-primary hover:border-primary/60 transition-colors duration-state-change" data-saved="false">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bookmark_add</span>
+                  <span data-design-text-token="label-md">Simpan ke Watchlist</span>
+                </button>
+                <button type="button" class="replace-movie-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">refresh</span>
+                  <span data-design-text-token="label-md">Ganti Film Ini</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Film 3: The Secret Life of Walter Mitty -->
+          <article data-movie-id="walter-mitty" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col sm:flex-row gap-gutter-md hover:border-outline transition-colors duration-state-change ease-state-change">
+            <div class="w-32 sm:w-28 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq3V0zB5S3nog9h5ue47vHfrUW3tx4RLUrK42AwwsiAoqbpT4YDZvtDYoXcf2uqQIoIOnJJ4UaREIJ8p9lN-EOTLvp5g44yC4HP3XxlptwYwhTkPij4WNG9-AG5aVDpeqGUNQxChRrakHojRuH6x-Zb0bY7KLrLKRxv02_iScVs1wPc1fj6G1U6ZbFObmjgDbuKPkTm8NgakLKTu9G3tuXMcEVsfOjOoP_CezNRjaBT6BUNbkEpMQ_dFIL-GY" alt="Poster film The Secret Life of Walter Mitty" class="w-full aspect-[2/3] object-cover rounded-sm border border-outline-variant" data-stitch-original-src="3edd82f5d623de57===../../images/poster_walter_mitty.jpg">
+            </div>
+            <div class="flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <header class="flex flex-wrap items-baseline justify-between gap-gutter-sm mb-gutter-xs">
+                  <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">The Secret Life of Walter Mitty</h3>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">2013</span>
+                  </div>
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-md tabular-nums">92% Cocok</span>
+                </header>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant mb-gutter-sm tabular-nums">
+                  Adventure • Drama • 114 mnt
+                </p>
+                <div class="mb-gutter-sm">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary mb-gutter-xs">Kenapa Ini Cocok Untukmu:</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-background text-pretty">
+                    Memberi dorongan semangat yang lembut lewat sinematografi lanskap Islandia yang menenangkan. Cocok jika kamu butuh perasaan lega sekaligus terinspirasi.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Hangat</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Menginspirasi</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Sinematografi Indah</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">PG • Ringan</span>
+                </div>
+              </div>
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant/60">
+                <button type="button" class="watchlist-toggle inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-primary hover:border-primary/60 transition-colors duration-state-change" data-saved="false">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bookmark_add</span>
+                  <span data-design-text-token="label-md">Simpan ke Watchlist</span>
+                </button>
+                <button type="button" class="replace-movie-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">refresh</span>
+                  <span data-design-text-token="label-md">Ganti Film Ini</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Film 4: Before Sunrise -->
+          <article data-movie-id="before-sunrise" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col sm:flex-row gap-gutter-md hover:border-outline transition-colors duration-state-change ease-state-change">
+            <div class="w-32 sm:w-28 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqkddG07CCL-bxQVMox9Jz2JVzXiNLm_huClObC8GoBv5NOxCeLTQvfO_yET2MFacKQc-uJ7WGncEw9hLB4ZHlP_-3HFzfl8sz5X834EmzQMDYsczrafeOkzPr9bFWQJxKnuaIGBUn46g3jbbU7LosQAY06PR2YXGkZu8iTOPH4Ov9-FOVGwH37kPEbQWwhC51rxRbL60l5QDs_GsqTs3P5BojFZbGLExeD8y95nbrl1ONsEq7YsYgL4glo8QGwg" alt="Poster film Before Sunrise" class="w-full aspect-[2/3] object-cover rounded-sm border border-outline-variant" data-stitch-original-src="40f021aefc528893===../../images/poster_before_sunrise.jpg">
+            </div>
+            <div class="flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <header class="flex flex-wrap items-baseline justify-between gap-gutter-sm mb-gutter-xs">
+                  <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Before Sunrise</h3>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">1995</span>
+                  </div>
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-md tabular-nums">91% Cocok</span>
+                </header>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant mb-gutter-sm tabular-nums">
+                  Romance • Drama • 101 mnt
+                </p>
+                <div class="mb-gutter-sm">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary mb-gutter-xs">Kenapa Ini Cocok Untukmu:</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-background text-pretty">
+                    Percakapan semalam suntuk di jalanan Wina yang mengalir alami dan intim. Pilihan klasik jika kamu menginginkan romansa cerdas yang bertumpu pada dialog.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Nostalgia</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Dialog Kuat</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Romantis</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">R • Dewasa</span>
+                </div>
+              </div>
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant/60">
+                <button type="button" class="watchlist-toggle inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-primary hover:border-primary/60 transition-colors duration-state-change" data-saved="false">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bookmark_add</span>
+                  <span data-design-text-token="label-md">Simpan ke Watchlist</span>
+                </button>
+                <button type="button" class="replace-movie-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">refresh</span>
+                  <span data-design-text-token="label-md">Ganti Film Ini</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Quick Refine Bar -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Penyaringan Cepat:</span>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button data-refine="lighter" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="refine-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container text-tertiary border border-tertiary/40 font-label text-label-md hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Buat lebih ringan</span>
+            </button>
+            <button data-refine="shorter" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="refine-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container text-tertiary border border-tertiary/40 font-label text-label-md hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Cari yang durasinya lebih pendek</span>
+            </button>
+            <button data-refine="other" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="refine-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container text-tertiary border border-tertiary/40 font-label text-label-md hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Tampilkan opsi lain</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-outline-variant bg-surface-container-low mt-section">
+    <div class="max-w-[1120px] mx-auto px-gutter-md sm:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+      <p class="font-label text-label-md">Khesya&#39;s Movie Recommendation • Kurasi Film Personal</p>
+      <p class="font-label text-label-sm">Ditenagai Gemini Structured Output</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var chipGroups = document.querySelectorAll('[data-chip-group]');
+      chipGroups.forEach(function (group) {
+        var isMulti = group.getAttribute('data-multi') === 'true';
+        var buttons = group.querySelectorAll('.chip-btn');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (!isMulti) {
+              buttons.forEach(function (b) {
+                setChipState(b, b === btn);
+              });
+            } else {
+              var pressed = btn.getAttribute('aria-pressed') === 'true';
+              setChipState(btn, !pressed);
+            }
+          });
+        });
+      });
+
+      function setChipState(btn, active) {
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active) {
+          btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'border-outline-variant');
+          btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+        } else {
+          btn.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+          btn.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'border-outline-variant');
+        }
+      }
+
+      function updateWatchlistCount() {
+        var saved = document.querySelectorAll('.watchlist-toggle[data-saved="true"]').length;
+        var badge = document.getElementById('watchlist-count');
+        if (badge) badge.textContent = String(saved);
+        try {
+          localStorage.setItem('khesya_watchlist_count', String(saved));
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.watchlist-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isSaved = btn.getAttribute('data-saved') === 'true';
+          var next = !isSaved;
+          btn.setAttribute('data-saved', next ? 'true' : 'false');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var label = btn.querySelector('[data-design-text-token]');
+          if (next) {
+            btn.className = 'watchlist-toggle inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-primary-container border border-primary/40 font-label text-label-md transition-colors duration-state-change';
+            if (icon) {
+              icon.textContent = 'bookmark';
+              icon.style.fontVariationSettings = "'FILL' 1";
+            }
+            if (label) label.textContent = 'Tersimpan di Watchlist';
+          } else {
+            btn.className = 'watchlist-toggle inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-primary hover:border-primary/60 transition-colors duration-state-change';
+            if (icon) {
+              icon.textContent = 'bookmark_add';
+              icon.style.fontVariationSettings = "'FILL' 0";
+            }
+            if (label) label.textContent = 'Simpan ke Watchlist';
+          }
+          updateWatchlistCount();
+        });
+      });
+
+      var curatorNote = document.getElementById('curator-note-text');
+      var recommendBtn = document.getElementById('recommend-btn');
+      var surpriseBtn = document.getElementById('surprise-btn');
+
+      if (recommendBtn) {
+        recommendBtn.addEventListener('click', function () {
+          var selectedMood = document.querySelector('[data-chip-group="mood"] [aria-pressed="true"] span');
+          var moodLabel = selectedMood ? selectedMood.textContent : 'Pilihanmu';
+          var constraintVal = document.getElementById('constraints-input').value.trim();
+          var constraintNote = constraintVal ? ' serta mematuhi batasan "' + constraintVal + '"' : '';
+          curatorNote.textContent = 'Kurasi diperbarui untuk suasana hati ' + moodLabel + constraintNote + '. Berikut 4 film pilihan bebas spoiler yang paling selaras.';
+        });
+      }
+
+      if (surpriseBtn) {
+        surpriseBtn.addEventListener('click', function () {
+          curatorNote.textContent = 'Mode Kejutan / Acak aktif! Ini 4 permata sinema pilihan kurator untuk memperluas selera tontonanmu malam ini.';
+        });
+      }
+
+      document.querySelectorAll('.refine-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-refine');
+          if (mode === 'lighter') {
+            curatorNote.textContent = 'Disaring lebih ringan: memilih film dengan nada hangat, humor halus, dan akhir yang menenangkan.';
+          } else if (mode === 'shorter') {
+            curatorNote.textContent = 'Disaring berdurasi lebih pendek: memprioritaskan film di bawah 105 menit agar pas untuk tontonan singkat.';
+          } else {
+            curatorNote.textContent = 'Menampilkan opsi alternatif: kurasi baru dengan variasi permata tersembunyi (hidden gems).';
+          }
+        });
+      });
+
+      var backupFilms = [
+        { title: 'Aftersun', year: '2022', match: '94% Cocok', meta: 'Drama • 102 mnt', reason: 'Potret kenangan liburan yang lembut dan penuh nuansa visual hangat, terasa sangat personal saat ditonton sendirian.' },
+        { title: 'Her', year: '2013', match: '93% Cocok', meta: 'Sci-Fi • Romance • 126 mnt', reason: 'Kisah romansa futuristik yang tenang dan penuh warna hangat, menggali kesepian modern tanpa efek dramatis berlebihan.' }
+      ];
+      var backupIdx = 0;
+
+      document.querySelectorAll('.replace-movie-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('article');
+          if (!card) return;
+          var film = backupFilms[backupIdx % backupFilms.length];
+          backupIdx++;
+          var h3 = card.querySelector('h3');
+          var yearEl = card.querySelector('header span.font-mono');
+          var matchEl = card.querySelector('header span.rounded-full');
+          var metaEl = card.querySelector('p[data-design-text-token="label-md"]');
+          var reasonEl = card.querySelector('p[data-design-text-token="body-md"]');
+          if (h3) h3.textContent = film.title;
+          if (yearEl) yearEl.textContent = film.year;
+          if (matchEl) matchEl.textContent = film.match;
+          if (metaEl) metaEl.textContent = film.meta;
+          if (reasonEl) reasonEl.textContent = film.reason;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

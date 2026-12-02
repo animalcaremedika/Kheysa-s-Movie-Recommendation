@@ -1,0 +1,6 @@
+{
+  "name": "Khesya's Movie Recommendation",
+  "description": "Kurasi film personal bebas spoiler yang disesuaikan dengan suasana hati, konteks menonton, dan batasanmu—ditenagai Gemini Structured Output.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
